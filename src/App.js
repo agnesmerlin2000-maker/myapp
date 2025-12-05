@@ -1,25 +1,29 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+export default function App() {
+
+  const [disable, setDisable] = useState(true);
+
+  const handleChange = () => {setDisable(!disable);
+  };
+
+  if (disable) {
+    return (
+      <>
+        <button onClick={handleChange}>Create</button>
+      </>
+    );
+  } 
+  else
+  {
+    return (
+      <>
+        <h1>REGISTRATION FORM</h1>
+        NAME <input type="text" placeholder="Enter the name" /><br /><br />
+        EMAIL <input type="email" placeholder="Enter the email" /><br /><br />
+        NUMBER <input type="tel" placeholder="Enter the number" /><br /><br />
+        <button onClick={handleChange}>Submit</button>
+      </>
+    );
+  }
 }
-
-export default App;
